@@ -15,7 +15,7 @@
       --border: #334155;
     }
 
-    * {
+    *, *::before, *::after {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
@@ -93,9 +93,189 @@
       color: var(--muted);
       font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
     }
+
+    /* Ekran blokady OSE */
+    .ose-gate {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: #e9ecee;
+      color: #1f2937;
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 2.25rem 1.5rem 1.5rem;
+      overflow-y: auto;
+      transition: opacity 0.25s ease;
+    }
+
+    .ose-gate.is-hidden {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .ose-inner {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+
+    .ose-header {
+      text-align: center;
+      margin-bottom: 1.75rem;
+    }
+
+    .ose-logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.65rem;
+      margin-bottom: 1.15rem;
+      user-select: none;
+    }
+
+    .ose-badge {
+      background: #007791;
+      color: #fff;
+      font-weight: 800;
+      font-size: 1.5rem;
+      letter-spacing: -0.03em;
+      padding: 0.25rem 0.65rem;
+      border-radius: 6px;
+    }
+
+    .ose-brand-text {
+      text-align: left;
+      font-size: 0.72rem;
+      line-height: 1.2;
+      color: #374151;
+      font-weight: 600;
+      text-transform: uppercase;
+    }
+
+    .ose-title {
+      font-size: clamp(1.35rem, 2.5vw, 1.9rem);
+      font-weight: 600;
+      color: #111827;
+      margin-bottom: 0.6rem;
+    }
+
+    .ose-subtitle {
+      font-size: 0.95rem;
+      color: #374151;
+      margin-bottom: 0.35rem;
+    }
+
+    .ose-link {
+      color: #1d4ed8;
+      text-decoration: underline;
+      font-size: 0.9rem;
+    }
+
+    .ose-divider {
+      border: 0;
+      border-top: 1px solid #9ca3af;
+      margin: 1.1rem 0;
+    }
+
+    .ose-meta {
+      font-size: 0.8rem;
+      color: #4b5563;
+      margin-bottom: 0.65rem;
+      font-family: Consolas, "Courier New", monospace;
+    }
+
+    .ose-alert {
+      display: inline-block;
+      background: #b91c1c;
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 0.85rem;
+      padding: 0.15rem 0.45rem;
+      margin-bottom: 0.6rem;
+    }
+
+    .ose-details {
+      font-size: 0.86rem;
+      line-height: 1.65;
+      color: #1f2937;
+      font-family: Consolas, "Courier New", monospace;
+    }
+
+    .ose-footer {
+      width: 100%;
+      max-width: 1120px;
+      margin: 2rem auto 0;
+      padding-top: 0.75rem;
+      border-top: 1px solid #cbd5e1;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      font-size: 0.78rem;
+      color: #6b7280;
+    }
+
+    .ose-skip-btn {
+      background: transparent;
+      color: #374151;
+      border: 1px solid #9ca3af;
+      border-radius: 4px;
+      padding: 0.3rem 0.7rem;
+      font-size: 0.78rem;
+      cursor: pointer;
+      transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .ose-skip-btn:hover {
+      background: #d1d5db;
+      color: #111827;
+      border-color: #6b7280;
+    }
   </style>
 </head>
 <body>
+  <!-- Fejkowy ekran blokady OSE na start -->
+  <div class="ose-gate" id="ose-gate" role="dialog" aria-modal="true" aria-labelledby="ose-title">
+    <div class="ose-inner">
+      <div class="ose-header">
+        <div class="ose-logo" aria-hidden="true">
+          <span class="ose-badge">ose</span>
+          <span class="ose-brand-text">Ogólnopolska<br />Sieć Edukacyjna</span>
+        </div>
+        <h2 class="ose-title" id="ose-title">Ta strona zawiera niewłaściwe treści 🙁</h2>
+        <p class="ose-subtitle">
+          Dostęp do tej strony został zablokowany ze względu na usługę Ochrona Użytkownika OSE, która jest włączona w Twojej szkole.
+        </p>
+        <a class="ose-link" href="https://ose.gov.pl/internetowe-uslugi-ose" target="_blank" rel="noopener noreferrer">
+          Więcej o usłudze na https://ose.gov.pl/internetowe-uslugi-ose
+        </a>
+      </div>
+
+      <hr class="ose-divider" />
+
+      <div class="ose-meta" id="ose-meta">
+        Wygenerowano na katproxy03.ose.net.pl, 2024/09/03 09:16:04 dla adresu 100.69.8.139
+      </div>
+      <div class="ose-alert">Zablokowano przez silnik analizy URL</div>
+      <div class="ose-details">
+        <div>Żądanie zostało zablokowane przez silnik analizy URL. Strona WWW należy do kategorii blokowanych przez system.</div>
+        <div>URL: <span id="ose-url"></span></div>
+        <div>Kategoria URL: Newsgroups/Forums</div>
+        <div>Kategoria z Dynamicznej Analizy Treści: GAMES_GAMING</div>
+        <div>ID: 05</div>
+      </div>
+
+      <hr class="ose-divider" />
+    </div>
+
+    <div class="ose-footer">
+      <span>Ochrona Użytkownika OSE</span>
+      <button type="button" class="ose-skip-btn" id="ose-skip-btn">przejdź dalej</button>
+    </div>
+  </div>
+
+  <!-- Główna strona z grami -->
   <main class="container">
     <header>
       <h1>Wybierz stronę</h1>
@@ -137,6 +317,22 @@
 
       link.append(titleSpan, urlSpan);
       grid.appendChild(link);
+    });
+
+    // Obsługa ekranu blokady OSE
+    const oseGate = document.getElementById("ose-gate");
+    const oseSkipBtn = document.getElementById("ose-skip-btn");
+    const oseUrl = document.getElementById("ose-url");
+
+    if (oseUrl) {
+      oseUrl.textContent = window.location.href || "http://localhost/gry/";
+    }
+
+    oseSkipBtn.addEventListener("click", () => {
+      oseGate.classList.add("is-hidden");
+      setTimeout(() => {
+        oseGate.remove();
+      }, 260);
     });
   </script>
 </body>
